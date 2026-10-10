@@ -30,8 +30,15 @@ const rememberPromptDismissed = () => {
   } catch {}
 };
 
-const App: React.FC = () => {
-  const [route, setRoute] = useState<AppRoute>(() => routeFromPath(window.location.pathname) ?? AppRoute.HOME);
+interface AppProps {
+  /** Set when pre-rendering at build time (no window); in the browser the route comes from the URL. */
+  initialRoute?: AppRoute;
+}
+
+const App: React.FC<AppProps> = ({ initialRoute }) => {
+  const [route, setRoute] = useState<AppRoute>(
+    () => initialRoute ?? routeFromPath(window.location.pathname) ?? AppRoute.HOME
+  );
   const [ayoActivated, setAyoActivated] = useState(false);
   const [ayoOpen, setAyoOpen] = useState(false);
   const [showAyoPrompt, setShowAyoPrompt] = useState(false);

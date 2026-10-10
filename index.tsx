@@ -1,6 +1,6 @@
 
 import React from 'react';
-import { createRoot } from 'react-dom/client';
+import { createRoot, hydrateRoot } from 'react-dom/client';
 import App from './App.tsx';
 
 /**
@@ -16,12 +16,20 @@ if (!rootElement) {
   console.error("[TopSuites] Fatal Error: Target mounting point '#root' was not found in the DOM.");
 } else {
   try {
-    const root = createRoot(rootElement);
-    root.render(
+    const app = (
       <React.StrictMode>
         <App />
       </React.StrictMode>
     );
+    // Production pages arrive pre-rendered (scripts/prerender.mjs): attach to that HTML.
+    // The dev server serves an empty #root, so render from scratch there.
+    if (rootElement.hasChildNodes()) {
+      hydrateRoot(rootElement, app, {
+        onRecoverableError: (error) => console.error("[TopSuites] Hydration mismatch:", error),
+      });
+    } else {
+      createRoot(rootElement).render(app);
+    }
     console.log("%c[TopSuites]%c Residence Interface Rendered Successfully.", "color: #064e3b; font-weight: bold", "color: inherit");
   } catch (error) {
     console.error("[TopSuites] Initialization Exception:", error);

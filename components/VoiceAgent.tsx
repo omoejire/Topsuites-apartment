@@ -27,6 +27,7 @@ const QUICK_ACTIONS = [
 ];
 
 function getSpeechRecognitionCtor(): any {
+  if (typeof window === "undefined") return null; // build-time pre-render
   const w = window as any;
   return w.SpeechRecognition || w.webkitSpeechRecognition || null;
 }

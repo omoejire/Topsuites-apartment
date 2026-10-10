@@ -1,29 +1,15 @@
 // vite.config.ts
-import fs from "fs";
 import path from "path";
 import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import { AppRoute } from "./types";
-import { applyRouteMetaToHtml } from "./routeMeta";
 
-// Writes dist/<route>/index.html for every non-home route, cloned from the built
-// index.html with that route's title/description/canonical/OG tags, so crawlers
-// get unique metadata without running JavaScript. CloudFront rewrites /<route>
-// to /<route>/index.html (see infra/cloudfront-canonical-redirect.js).
+// dist/<route>/index.html files (per-route tags + pre-rendered content) are written
+// by scripts/prerender.mjs as the last step of `npm run build`. CloudFront rewrites
+// /<route> to /<route>/index.html (see infra/cloudfront-canonical-redirect.js).
 function routePages(): Plugin {
   return {
     name: "topsuites-route-pages",
-    enforce: "post",
-    writeBundle(options) {
-      const outDir = options.dir || path.resolve("dist");
-      const indexHtml = fs.readFileSync(path.join(outDir, "index.html"), "utf8");
-      for (const route of Object.values(AppRoute)) {
-        if (route === AppRoute.HOME) continue;
-        const dir = path.join(outDir, route.slice(1));
-        fs.mkdirSync(dir, { recursive: true });
-        fs.writeFileSync(path.join(dir, "index.html"), applyRouteMetaToHtml(indexHtml, route));
-      }
-    },
     // `vite preview` only: mirror the CloudFront rewrite so /about serves dist/about/index.html.
     configurePreviewServer(server) {
       const routes = new Set<string>(Object.values(AppRoute).filter((r) => r !== AppRoute.HOME));
