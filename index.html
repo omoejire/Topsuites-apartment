@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+  <head>
+<meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    
+    <title>TopSuites | Premium NYSC Housing & Corper Lodge Abeokuta South</title>
+    <meta name="description" content="UK-standard professional residency in Abeokuta South (Oluwo Onikolobo). Featuring 24/7 security, private borehole, and hybrid solar power for NYSC Corpers and graduates." />
+    <meta name="keywords" content="NYSC apartments Abeokuta, Corper lodge Ogun State, safe graduate housing Nigeria, apartments with solar power Abeokuta, Oluwo Onikolobo accommodation" />
+    <meta name="theme-color" content="#022c22" />
+    
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://www.topsuites.org/" />
+    <meta property="og:title" content="TopSuites | Secure NYSC Residency with Solar Power" />
+    <meta property="og:description" content="Purpose-built suites for the leaders of tomorrow. Gated security, borehole water, and solar charging in the heart of Abeokuta." />
+    <meta property="og:image" content="https://www.topsuites.org/logo.png" />
+
+    <link rel="preload" as="image" href="logo.png" />
+    <link rel="icon" type="image/png" href="logo.png" />
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "CorporateHousing",
+      "name": "TopSuites",
+      "description": "Secure professional accommodation in Abeokuta with perimeter fencing, borehole water, and hybrid solar lighting.",
+      "url": "https://www.topsuites.org",
+      "logo": "https://www.topsuites.org/logo.png",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Abeokuta",
+        "addressRegion": "Ogun State",
+        "addressCountry": "NG"
+      },
+      "amenityFeature": [
+        {
+          "@type": "LocationFeatureSpecification",
+          "name": "Security",
+          "value": "Secured Perimeter Fencing"
+        },
+        {
+          "@type": "LocationFeatureSpecification",
+          "name": "Water",
+          "value": "Private Borehole System"
+        },
+        {
+          "@type": "LocationFeatureSpecification",
+          "name": "Power",
+          "value": "Hybrid Solar/Inverter system for lighting and charging"
+        }
+      ]
+    }
+    </script>
+
+    <script>
+      window.process = { env: { API_KEY: "" } };
+    </script>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: {
+                            900: '#022c22', 
+                            800: '#064e3b',
+                            700: '#065f46',
+                            300: '#6ee7b7',
+                            200: '#e2e8f0',
+                            100: '#F0EBE0',
+                            50: '#F9F7F2',
+                        },
+                        gold: {
+                            400: '#fdba74', 
+                            500: '#d4af37', 
+                            600: '#b45309',
+                            50: '#fff7ed',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Lato', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <style>
+      body {
+        font-family: 'Lato', sans-serif;
+        background-color: #F9F7F2;
+        color: #022c22;
+      }
+      h1, h2, h3 { font-family: 'Playfair Display', serif; }
+      
+      /* Logo Enhancement for visibility on white background */
+      .logo-enhanced {
+          filter: drop-shadow(0 2px 4px rgba(2, 44, 34, 0.15));
+          transition: transform 0.3s ease;
+      }
+      .logo-enhanced:hover {
+          transform: scale(1.05);
+      }
+
+      .glass-card-light {
+          background: rgba(255, 255, 255, 0.6);
+          backdrop-filter: blur(12px);
+          border: 1px solid rgba(255, 255, 255, 0.5);
+      }
+      
+      #root:empty::before {
+          content: "Initialising TopSuites Architecture...";
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          height: 100vh;
+          font-family: 'Playfair Display', serif;
+          font-size: 1.5rem;
+          color: #022c22;
+      }
+    </style>
+
+
+    <script type="importmap">
+    {
+      "imports": {
+        "react": "https://aistudiocdn.com/react@^19.2.0",
+        "react/": "https://aistudiocdn.com/react@^19.2.0/",
+        "react-dom": "https://aistudiocdn.com/react-dom@^19.2.0",
+        "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+        "@google/genai": "https://aistudiocdn.com/@google/genai@^1.30.0",
+        "lucide-react": "https://aistudiocdn.com/lucide-react@^0.554.0"
+      }
+    }
+    </script>
+    <script type="module" src="./index.tsx?v=march3"></script>
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>

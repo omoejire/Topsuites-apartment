@@ -1,0 +1,7 @@
+{
+  "name": "Top Suites Apartments",
+  "description": "Modern real-estate platform for Top Suites Apartments featuring AI concierge.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}
