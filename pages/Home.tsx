@@ -42,7 +42,7 @@ const Home: React.FC<HomeProps> = ({ onNavigate }) => {
                   <div className="aspect-[4/5] bg-slate-200 overflow-hidden relative z-10">
                        <img 
                         src="hero-2.jpg" 
-                        alt="Interior" 
+                        alt="Furnished TopSuites suite interior in Abeokuta" 
                         className="w-full h-full object-cover hover:scale-105 transition duration-1000" loading="lazy" decoding="async"
                         onError={(e) => { (e.target as HTMLImageElement).src = 'https://picsum.photos/800/1000'; }}
                        />
@@ -160,7 +160,7 @@ const Home: React.FC<HomeProps> = ({ onNavigate }) => {
           <div className="absolute inset-0 bg-navy-900/10 group-hover:bg-transparent transition duration-700 pointer-events-none z-10"></div>
           <img 
             src="map-location.png" 
-            alt="Location" 
+            alt="Map of TopSuites location in Oluwo Onikolobo, Abeokuta" 
             className="w-full h-full object-cover grayscale transition duration-700 group-hover:grayscale-0" loading="lazy" decoding="async"
             onError={(e) => { (e.target as HTMLImageElement).src = 'https://picsum.photos/1920/600?grayscale'; }}
           />

@@ -5,6 +5,8 @@ type AgentStatus = "idle" | "opening" | "listening" | "thinking" | "speaking" | 
 
 interface VoiceAgentProps {
   autoStart?: boolean;
+  /** Called whenever the panel opens or closes. */
+  onOpenChange?: (open: boolean) => void;
 }
 
 const AYO_API_URL = "/api/ayo";
@@ -38,8 +40,12 @@ function safeStopRecognition(recognition: any) {
   } catch {}
 }
 
-export default function VoiceAgent({ autoStart = false }: VoiceAgentProps) {
+export default function VoiceAgent({ autoStart = false, onOpenChange }: VoiceAgentProps) {
   const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    onOpenChange?.(open);
+  }, [open, onOpenChange]);
   const [status, setStatus] = useState<AgentStatus>("idle");
   const [error, setError] = useState<string | null>(null);
   const [lastUserText, setLastUserText] = useState("");

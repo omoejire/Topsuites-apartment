@@ -143,7 +143,7 @@ return {
             <div className="lg:w-5/12 bg-navy-900 relative hidden lg:block overflow-hidden">
                 <img
                     src="hero-4.jpg"
-                    alt="Interior"
+                    alt="Furnished TopSuites suite interior"
                     className="absolute inset-0 w-full h-full object-cover opacity-20 scale-110 blur-[1px]"
                     onError={(e) => {
                         (e.target as HTMLImageElement).src = 'https://picsum.photos/1000/1500';

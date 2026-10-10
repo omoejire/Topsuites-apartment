@@ -34,6 +34,17 @@ const Layout: React.FC<LayoutProps> = ({ children, onNavigate, currentRoute }) =
     setIsMobileMenuOpen(false);
   };
 
+  // Real links (crawlable, open-in-new-tab works); plain left-clicks navigate in-app.
+  const linkProps = (route: AppRoute) => ({
+    href: route,
+    'aria-current': currentRoute === route ? ('page' as const) : undefined,
+    onClick: (e: React.MouseEvent<HTMLAnchorElement>) => {
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      handleNav(route);
+    },
+  });
+
   return (
     <div className="min-h-screen flex flex-col bg-navy-50 font-sans text-slate-800">
       {/* Top Bar */}
@@ -75,7 +86,7 @@ const Layout: React.FC<LayoutProps> = ({ children, onNavigate, currentRoute }) =
                 <div className="shrink-0">
                     <img 
                         src="logo.png" 
-                        alt="Logo" 
+                        alt="TopSuites Apartments logo" 
                         className={`logo-enhanced object-contain transition-all duration-500 ${scrolled ? 'h-10' : 'h-16'}`} 
                     />
                 </div>
@@ -94,23 +105,23 @@ const Layout: React.FC<LayoutProps> = ({ children, onNavigate, currentRoute }) =
           {/* Desktop Navigation */}
           <div className="hidden lg:flex items-center gap-12">
             {navItems.map((item) => (
-              <button
+              <a
                 key={item.route}
-                onClick={() => handleNav(item.route)}
+                {...linkProps(item.route)}
                 className={`text-xs font-bold uppercase tracking-[0.2em] transition-all duration-300 relative group py-2 ${
                   currentRoute === item.route ? 'text-gold-600' : 'text-navy-900 hover:text-gold-600'
                 }`}
               >
                 {item.label}
                 <span className={`absolute bottom-0 left-0 h-0.5 bg-gold-500 transition-all duration-300 ${currentRoute === item.route ? 'w-full' : 'w-0 group-hover:w-full'}`}></span>
-              </button>
+              </a>
             ))}
-            <button 
-                onClick={() => handleNav(AppRoute.BOOKING)}
+            <a
+                {...linkProps(AppRoute.BOOKING)}
                 className="bg-navy-900 text-white px-10 py-4 text-[10px] font-bold uppercase tracking-[0.3em] hover:bg-gold-500 hover:text-navy-900 transition-all duration-500 shadow-xl"
             >
               Inquire Now
-            </button>
+            </a>
           </div>
 
           <button 
@@ -132,22 +143,22 @@ const Layout: React.FC<LayoutProps> = ({ children, onNavigate, currentRoute }) =
             </button>
             <div className="flex flex-col space-y-10 text-center">
               {navItems.map((item) => (
-                <button
+                <a
                   key={item.route}
-                  onClick={() => handleNav(item.route)}
+                  {...linkProps(item.route)}
                   className={`font-serif text-5xl tracking-tight transition-all duration-300 ${
                       currentRoute === item.route ? 'text-gold-600 italic' : 'text-navy-900'
                   }`}
                 >
                   {item.label}
-                </button>
+                </a>
               ))}
-              <button 
-                  onClick={() => handleNav(AppRoute.BOOKING)}
+              <a
+                  {...linkProps(AppRoute.BOOKING)}
                   className="bg-gold-500 text-white px-12 py-5 font-bold uppercase tracking-[0.3em] text-xs shadow-2xl mt-8"
               >
                   Book Viewing
-              </button>
+              </a>
             </div>
           </div>
         )}
@@ -171,10 +182,10 @@ const Layout: React.FC<LayoutProps> = ({ children, onNavigate, currentRoute }) =
             <div className="col-span-1">
               <h3 className="text-gold-500 font-serif font-bold text-xl mb-10">Directory</h3>
               <ul className="space-y-5 text-white/50 text-sm font-light uppercase tracking-widest">
-                <li onClick={() => handleNav(AppRoute.HOME)} className="cursor-pointer hover:text-gold-500 transition">Residency</li>
-                <li onClick={() => handleNav(AppRoute.APARTMENTS)} className="cursor-pointer hover:text-gold-500 transition">The Suites</li>
-                <li onClick={() => handleNav(AppRoute.PARTNERS)} className="cursor-pointer hover:text-gold-500 transition">Partnerships</li>
-                <li onClick={() => handleNav(AppRoute.BOOKING)} className="cursor-pointer hover:text-gold-500 transition">Applications</li>
+                <li><a {...linkProps(AppRoute.HOME)} className="cursor-pointer hover:text-gold-500 transition">Residency</a></li>
+                <li><a {...linkProps(AppRoute.APARTMENTS)} className="cursor-pointer hover:text-gold-500 transition">The Suites</a></li>
+                <li><a {...linkProps(AppRoute.PARTNERS)} className="cursor-pointer hover:text-gold-500 transition">Partnerships</a></li>
+                <li><a {...linkProps(AppRoute.BOOKING)} className="cursor-pointer hover:text-gold-500 transition">Applications</a></li>
               </ul>
             </div>
 

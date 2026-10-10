@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Layout from './components/Layout';
 import Home from './pages/Home';
 import Apartments from './pages/Apartments';
@@ -7,14 +7,76 @@ import Contact from './pages/Contact';
 import About from './pages/About';
 import Partners from './pages/Partners';
 import VoiceAgent from './components/VoiceAgent';
+import AyoPrompt from './components/AyoPrompt';
 import { AppRoute } from './types';
-import { ArrowRight, Headphones } from 'lucide-react';
+import { applyRouteMetaToDocument, routeFromPath } from './routeMeta';
+
+// Delay before the Ayo prompt bubble appears. Ayo never auto-plays voice:
+// browsers block audio until the visitor interacts, so the greeting waits for a tap.
+const AYO_PROMPT_DELAY_MS = 6000;
+const AYO_PROMPT_DISMISSED_KEY = 'topsuites:ayo-prompt-dismissed';
+
+const readPromptDismissed = (): boolean => {
+  try {
+    return sessionStorage.getItem(AYO_PROMPT_DISMISSED_KEY) === '1';
+  } catch {
+    return false;
+  }
+};
+
+const rememberPromptDismissed = () => {
+  try {
+    sessionStorage.setItem(AYO_PROMPT_DISMISSED_KEY, '1');
+  } catch {}
+};
 
 const App: React.FC = () => {
-  const [route, setRoute] = useState<AppRoute>(AppRoute.HOME);
-  const [hasEntered, setHasEntered] = useState(false);
+  const [route, setRoute] = useState<AppRoute>(() => routeFromPath(window.location.pathname) ?? AppRoute.HOME);
+  const [ayoActivated, setAyoActivated] = useState(false);
+  const [ayoOpen, setAyoOpen] = useState(false);
+  const [showAyoPrompt, setShowAyoPrompt] = useState(false);
+
+  // Normalise known variants (/about/, /about/index.html, /index.html) to the canonical path,
+  // and follow the browser's back/forward buttons.
+  useEffect(() => {
+    const initial = routeFromPath(window.location.pathname);
+    if (initial && window.location.pathname !== initial) {
+      window.history.replaceState(null, '', initial + window.location.search + window.location.hash);
+    }
+
+    const onPopState = () => {
+      setRoute(routeFromPath(window.location.pathname) ?? AppRoute.HOME);
+      window.scrollTo(0, 0);
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  useEffect(() => {
+    applyRouteMetaToDocument(route);
+  }, [route]);
+
+  useEffect(() => {
+    if (readPromptDismissed()) return;
+    const timer = window.setTimeout(() => setShowAyoPrompt(true), AYO_PROMPT_DELAY_MS);
+    return () => window.clearTimeout(timer);
+  }, []);
+
+  // Once the visitor has found Ayo themselves, the prompt is no longer needed.
+  useEffect(() => {
+    if (ayoOpen) setShowAyoPrompt(false);
+  }, [ayoOpen]);
+
+  // Tell VoiceAgent to greet. This runs after VoiceAgent's own effects (child effects run first),
+  // so its "topsuites:user-gesture" listener is already registered with autoStart=true.
+  useEffect(() => {
+    if (ayoActivated) window.dispatchEvent(new Event('topsuites:user-gesture'));
+  }, [ayoActivated]);
 
   const handleNavigate = (newRoute: AppRoute) => {
+    if (window.location.pathname !== newRoute) {
+      window.history.pushState(null, '', newRoute);
+    }
     setRoute(newRoute);
     window.scrollTo(0, 0);
   };
@@ -30,7 +92,7 @@ const App: React.FC = () => {
       case AppRoute.CONTACT:
         return <Contact />;
       case AppRoute.ABOUT:
-        return <About />;
+        return <About onNavigate={handleNavigate} />;
       case AppRoute.PARTNERS:
         return <Partners />;
       default:
@@ -38,7 +100,11 @@ const App: React.FC = () => {
     }
   };
 
-  const handleEnterResidence = async () => {
+  // The tap on the prompt is the user gesture the browser needs before Ayo can speak.
+  const handleAyoPromptTap = async () => {
+    setShowAyoPrompt(false);
+    rememberPromptDismissed();
+
     // 1) Unlock audio (user gesture)
     try {
       const AudioContextClass = (window as any).AudioContext || (window as any).webkitAudioContext;
@@ -49,58 +115,17 @@ const App: React.FC = () => {
       }
     } catch {}
 
-    // 2) Mark that a user gesture happened (persisted so VoiceAgent can see it on mount)
+    // 2) Mark that a user gesture happened
     (window as any).__TOPSUITES_USER_GESTURE__ = Date.now();
 
-    // 3) Mount the app (VoiceAgent will now exist)
-    setHasEntered(true);
-
-    // 4) Fire the event AFTER mount (next tick)
-    setTimeout(() => {
-      window.dispatchEvent(new Event("topsuites:user-gesture"));
-    }, 0);
+    // 3) Switch VoiceAgent into autoStart mode (opens the panel); the effect above then fires the greeting
+    setAyoActivated(true);
   };
 
-  if (!hasEntered) {
-    return (
-      <div className="fixed inset-0 z-50 bg-navy-900 flex items-center justify-center p-6 overflow-hidden">
-        <div className="absolute inset-0 z-0">
-          <img src="hero-1.jpg" alt="Bg" className="w-full h-full object-cover opacity-30 scale-105 blur-lg" />
-          <div className="absolute inset-0 bg-navy-900/60" />
-        </div>
-
-        <div className="relative z-10 max-w-xl w-full text-center animate-scale-in">
-          <div className="mb-10 inline-block">
-            <div className="w-24 h-24 sm:w-28 sm:h-28 bg-white/5 backdrop-blur-sm border border-white/10 rounded-full flex items-center justify-center p-4 mx-auto mb-6 shadow-2xl">
-              <img src="logo.png" alt="Logo" className="w-full h-full object-contain drop-shadow-lg" />
-            </div>
-            <h1 className="text-4xl sm:text-5xl md:text-7xl font-serif text-white mb-2 tracking-tight">Top Suites</h1>
-            <div className="h-1 w-24 bg-gold-500 mx-auto mt-6"></div>
-          </div>
-
-          <p className="text-white/70 text-lg font-light mb-12 max-w-sm mx-auto leading-relaxed">
-            The premier residence for Nigeria's next generation of leaders.
-          </p>
-
-          <div className="space-y-4">
-            <button
-              onClick={handleEnterResidence}
-              className="group relative w-full max-w-xs mx-auto bg-white text-navy-900 py-5 font-bold uppercase tracking-[0.2em] text-xs hover:bg-gold-500 hover:text-white transition-all duration-500 flex items-center justify-center gap-3 overflow-hidden"
-            >
-              <span className="relative z-10">Enter Residence</span>
-              <ArrowRight className="w-4 h-4 relative z-10 group-hover:translate-x-1 transition" />
-              <div className="absolute inset-0 bg-navy-900 transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-500 -z-0 opacity-10"></div>
-            </button>
-
-            <div className="flex items-center justify-center gap-2 text-gold-500/60 text-[10px] uppercase tracking-widest font-bold">
-              <Headphones className="w-3 h-3" />
-              <span>Audio Experience Enabled</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    );
-  }
+  const handleAyoPromptDismiss = () => {
+    setShowAyoPrompt(false);
+    rememberPromptDismissed();
+  };
 
   return (
     <>
@@ -108,8 +133,11 @@ const App: React.FC = () => {
         {renderPage()}
       </Layout>
 
-      {/* AutoStart opens the widget. Greeting will fire immediately after the Enter click gesture. */}
-      <VoiceAgent autoStart={true} />
+      {showAyoPrompt && !ayoOpen && (
+        <AyoPrompt onOpen={handleAyoPromptTap} onDismiss={handleAyoPromptDismiss} />
+      )}
+
+      <VoiceAgent autoStart={ayoActivated} onOpenChange={setAyoOpen} />
     </>
   );
 };

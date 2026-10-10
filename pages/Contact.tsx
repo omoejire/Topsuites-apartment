@@ -19,7 +19,7 @@ const Contact: React.FC = () => {
                         <div className="relative h-[420px] sm:h-[600px] w-full overflow-hidden group">
                             <img 
                                 src="map-location.png" 
-                                alt="Map Location" 
+                                alt="Map of TopSuites Apartments, 16 Irepolodun CDA, Oluwo Onikolobo, Abeokuta" 
                                 className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition duration-700" loading="lazy" decoding="async"
                                 onError={(e) => { (e.target as HTMLImageElement).src = 'https://picsum.photos/800/800?grayscale'; }}
                             />
