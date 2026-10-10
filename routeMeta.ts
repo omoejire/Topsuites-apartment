@@ -26,22 +26,22 @@ export const ROUTE_META: Record<AppRoute, RouteMeta> = {
   [AppRoute.HOME]: {
     title: 'TopSuites | Premium NYSC Housing & Corper Lodge Abeokuta South',
     description:
-      'NYSC accommodation and Corper lodge in Oluwo Onikolobo, Abeokuta South. Studio, Deluxe and Deluxe Double suites with 24/7 security, gated perimeter fencing, borehole water and hybrid solar/inverter power.',
+      'NYSC Corper lodge in Oluwo Onikolobo, Abeokuta. Studio, Deluxe & Deluxe Double suites with 24/7 security, borehole water and hybrid solar power.',
     ogTitle: 'TopSuites | Secure NYSC Residency with Solar Power',
     ogDescription:
       'Purpose-built suites for NYSC Corpers and young professionals in Oluwo Onikolobo, Abeokuta. 24/7 security, gated perimeter, borehole water and hybrid solar power.',
   },
   [AppRoute.APARTMENTS]: page(
     'Suites & Prices | Studio, Deluxe & Deluxe Double | TopSuites Abeokuta',
-    'Studio, Deluxe and Deluxe Double suites at TopSuites, Oluwo Onikolobo, Abeokuta. 10-month tenancies from ₦365,000 and 12-month from ₦400,000, with kitchenette, private bathroom and solar backup.'
+    'Studio, Deluxe & Deluxe Double suites in Oluwo Onikolobo, Abeokuta. 10-month tenancies from ₦365,000, with kitchenette, bathroom and solar backup.'
   ),
   [AppRoute.ABOUT]: page(
     'About TopSuites | Professional Residency for NYSC Corpers in Abeokuta',
-    'TopSuites is a professional residency, not a hostel, for Youth Corpers and young professionals in Oluwo Onikolobo, Abeokuta South. Gated 24/7 security, borehole water and hybrid solar power.'
+    'TopSuites is a professional residency, not a hostel, for NYSC Corpers and young professionals in Abeokuta. Gated 24/7 security and solar power.'
   ),
   [AppRoute.PARTNERS]: page(
     'Partnerships | NYSC Liaison & Corporate Housing | TopSuites Abeokuta',
-    'TopSuites partners with University NYSC coordinators and local businesses in Abeokuta, and offers preferred rates on secure corporate housing for junior professionals.'
+    'TopSuites partners with University NYSC coordinators and Abeokuta businesses, offering secure corporate housing for junior professionals.'
   ),
   [AppRoute.CONTACT]: page(
     'Contact TopSuites | 16 Irepolodun CDA, Oluwo Onikolobo, Abeokuta',
