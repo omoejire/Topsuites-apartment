@@ -1,6 +1,6 @@
 import React from 'react';
 import { Phone, Mail, MapPin, MessageCircle, ArrowUpRight } from 'lucide-react';
-import { COMPANY_ADDRESS, CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_2, LOCAL_PHONE_1, LOCAL_PHONE_2 } from '../constants';
+import { COMPANY_ADDRESS, CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_2, CONTACT_WHATSAPP, CONTACT_WHATSAPP_2, LOCAL_PHONE_1, LOCAL_PHONE_2 } from '../constants';
 
 const Contact: React.FC = () => {
     return (
@@ -19,7 +19,7 @@ const Contact: React.FC = () => {
                         <div className="relative h-[420px] sm:h-[600px] w-full overflow-hidden group">
                             <img 
                                 src="map-location.png" 
-                                alt="Map of TopSuites Apartments, 16 Irepolodun CDA, Oluwo Onikolobo, Abeokuta" 
+                                alt="Map of TopSuites Apartments Abeokuta, 16 Irepolodun CDA, Oluwo, Onikolobo, Abeokuta" 
                                 className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition duration-700" loading="lazy" decoding="async"
                                 onError={(e) => { (e.target as HTMLImageElement).src = 'https://picsum.photos/800/800?grayscale'; }}
                             />
@@ -56,10 +56,10 @@ const Contact: React.FC = () => {
                                     <MessageCircle className="w-6 h-6 text-gold-500" />
                                 </div>
                                 <div>
-                                    <h3 className="font-serif text-2xl text-navy-900 mb-4">International Inquiries</h3>
+                                    <h3 className="font-serif text-2xl text-navy-900 mb-4">WhatsApp Inquiries</h3>
                                     <div className="space-y-2">
-                                        <a href={`https://wa.me/${CONTACT_PHONE.replace(/[^0-9]/g, '')}`} className="block text-slate-600 hover:text-navy-900 transition font-mono">{CONTACT_PHONE} (WhatsApp)</a>
-                                        <a href={`https://wa.me/${CONTACT_PHONE_2.replace(/[^0-9]/g, '')}`} className="block text-slate-600 hover:text-navy-900 transition font-mono">{CONTACT_PHONE_2} (WhatsApp)</a>
+                                        <a href={`https://wa.me/${CONTACT_WHATSAPP}`} className="block text-slate-600 hover:text-navy-900 transition font-mono">{CONTACT_PHONE} (WhatsApp)</a>
+                                        <a href={`https://wa.me/${CONTACT_WHATSAPP_2}`} className="block text-slate-600 hover:text-navy-900 transition font-mono">{CONTACT_PHONE_2} (WhatsApp)</a>
                                     </div>
                                     <p className="text-xs text-slate-400 mt-4 uppercase tracking-widest">Available for Chat 24/7</p>
                                 </div>

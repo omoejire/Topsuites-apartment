@@ -2,39 +2,12 @@ import React from 'react';
 import { Shield, Sun, Droplet, ArrowRight, Target, Heart, CheckCircle } from 'lucide-react';
 import { COMPANY_NAME, COMPANY_ADDRESS } from '../constants';
 import { AppRoute } from '../types';
+import FAQSection from '../components/FAQSection';
+import { ABOUT_FAQS } from '../faqs';
 
 interface AboutProps {
     onNavigate: (route: AppRoute) => void;
 }
-
-const FAQSection = () => {
-  const faqs = [
-    {
-      q: "Where is the best place for a Corper to stay in Abeokuta?",
-      a: "For NYSC members seeking security and reliable power, TopSuites in the Oluwo Onikolobo area is the premier choice. It offers proximity to major PPAs in Abeokuta South while maintaining a gated, professional environment."
-    },
-    {
-      q: "Is there 24-hour power and security for Corpers in Ogun State?",
-      a: "TopSuites provides a hybrid solar and inverter system to ensure constant power for charging and lighting, paired with 24/7 gated security protocols specifically designed for young professionals and graduates."
-    }
-  ];
-
-  return (
-    <section className="py-24 bg-white border-t border-navy-100">
-      <div className="container mx-auto px-6 max-w-4xl">
-        <h2 className="text-4xl font-serif text-navy-900 mb-12 text-center">Frequently Asked Questions</h2>
-        <div className="space-y-8">
-          {faqs.map((faq, i) => (
-            <div key={i} className="border-b border-navy-50 pb-6">
-              <h3 className="text-xl font-bold text-navy-900 mb-3">{faq.q}</h3>
-              <p className="text-slate-600 leading-relaxed">{faq.a}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-};
 
 const CorperGuide = () => {
   return (
@@ -136,7 +109,7 @@ const About: React.FC<AboutProps> = ({ onNavigate }) => {
 
       {/* SEO Components */}
       <CorperGuide />
-      <FAQSection />
+      <FAQSection faqs={ABOUT_FAQS} />
 
       {/* Final Call to Action */}
       <section className="py-32 container mx-auto px-6 md:px-12 text-center border-t border-navy-100">

@@ -4,6 +4,8 @@ import Hero from '../components/Hero';
 import { AppRoute } from '../types';
 import { AI_FEATURES, TESTIMONIALS, COMPANY_ADDRESS } from '../constants';
 import { ArrowRight, Quote, MapPin, Check, Star } from 'lucide-react';
+import FAQSection from '../components/FAQSection';
+import { HOME_FAQS } from '../faqs';
 
 interface HomeProps {
   onNavigate: (route: AppRoute) => void;
@@ -154,6 +156,8 @@ const Home: React.FC<HomeProps> = ({ onNavigate }) => {
                ))}
            </div>
       </section>
+
+      <FAQSection faqs={HOME_FAQS} />
 
       {/* Location Map */}
       <section className="h-[420px] sm:h-[600px] w-full relative group">

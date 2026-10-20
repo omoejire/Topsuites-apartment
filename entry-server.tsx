@@ -7,6 +7,7 @@ import App from './App';
 import { AppRoute } from './types';
 
 export { applyRouteMetaToHtml } from './routeMeta';
+export { buildStructuredData, buildLlmsTxt } from './structuredData';
 
 export const ROUTES = Object.values(AppRoute) as AppRoute[];
 export const HOME = AppRoute.HOME;

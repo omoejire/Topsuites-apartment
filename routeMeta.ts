@@ -23,29 +23,25 @@ const page = (title: string, description: string): RouteMeta => ({
 
 export const ROUTE_META: Record<AppRoute, RouteMeta> = {
   // Must match the tags hard-coded in index.html.
-  [AppRoute.HOME]: {
-    title: 'TopSuites | Premium NYSC Housing & Corper Lodge Abeokuta South',
-    description:
-      'NYSC Corper lodge in Oluwo Onikolobo, Abeokuta. Studio, Deluxe & Deluxe Double suites with 24/7 security, borehole water and hybrid solar power.',
-    ogTitle: 'TopSuites | Secure NYSC Residency with Solar Power',
-    ogDescription:
-      'Purpose-built suites for NYSC Corpers and young professionals in Oluwo Onikolobo, Abeokuta. 24/7 security, gated perimeter, borehole water and hybrid solar power.',
-  },
+  [AppRoute.HOME]: page(
+    'TopSuites | Private Apartments for NYSC Youth Corpers Abeokuta',
+    'TopSuites provides private, secure, high-standard residential apartments for NYSC corps members and young professionals.'
+  ),
   [AppRoute.APARTMENTS]: page(
     'Suites & Prices | Studio, Deluxe & Deluxe Double | TopSuites Abeokuta',
     'Studio, Deluxe & Deluxe Double suites in Oluwo Onikolobo, Abeokuta. 10-month tenancies from ₦365,000, with kitchenette, bathroom and solar backup.'
   ),
   [AppRoute.ABOUT]: page(
     'About TopSuites | Professional Residency for NYSC Corpers in Abeokuta',
-    'TopSuites is a professional residency, not a hostel, for NYSC Corpers and young professionals in Abeokuta. Gated 24/7 security and solar power.'
+    'TopSuites offers private apartments for NYSC Youth Corpers and young professionals in Abeokuta, with gated 24/7 security and solar power.'
   ),
   [AppRoute.PARTNERS]: page(
     'Partnerships | NYSC Liaison & Corporate Housing | TopSuites Abeokuta',
     'TopSuites partners with University NYSC coordinators and Abeokuta businesses, offering secure corporate housing for junior professionals.'
   ),
   [AppRoute.CONTACT]: page(
-    'Contact TopSuites | 16 Irepolodun CDA, Oluwo Onikolobo, Abeokuta',
-    'Contact TopSuites Apartments by WhatsApp or email at info@Topsuites.org. Find us at 16 Irepolodun CDA, Oluwo Onikolobo, Abeokuta, Ogun State.'
+    'Contact TopSuites | 16 Irepolodun CDA, Oluwo, Onikolobo, Abeokuta',
+    'Contact TopSuites Apartments Abeokuta by WhatsApp, phone or email. Find us at 16 Irepolodun CDA, Oluwo, Onikolobo, Abeokuta, Ogun State 110104.'
   ),
   [AppRoute.BOOKING]: page(
     'Book a Viewing | TopSuites Apartments Abeokuta',

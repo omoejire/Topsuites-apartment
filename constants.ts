@@ -2,13 +2,33 @@
 import { Suite, Testimonial } from "./types";
 import { Shield, Zap, Clock, Search, Calendar, MapPin } from 'lucide-react';
 
-export const COMPANY_NAME = "Top Suites Apartments";
-export const COMPANY_ADDRESS = "16 Irepolodun CDA Oluwo Onikolobo Abeokuta, Ogun State";
-export const CONTACT_PHONE = "+44 (0)7957220071"; 
-export const CONTACT_PHONE_2 = "+44 (0)7702597092";
-export const LOCAL_PHONE_1 = "09084860118";
-export const LOCAL_PHONE_2 = "09027523941";
-export const CONTACT_EMAIL = "info@Topsuites.org";
+// Business name, address and contact details: shown in the header, footer and
+// contact page, and reused by structuredData.ts (JSON-LD) and llms.txt.
+// Keep them identical everywhere.
+export const COMPANY_NAME = "TopSuites Apartments Abeokuta";
+export const STREET_ADDRESS = "16 Irepolodun CDA, Oluwo, Onikolobo";
+export const ADDRESS_LOCALITY = "Abeokuta";
+export const ADDRESS_REGION = "Ogun State";
+export const POSTAL_CODE = "110104";
+export const COMPANY_ADDRESS = `${STREET_ADDRESS}, ${ADDRESS_LOCALITY}, ${ADDRESS_REGION} ${POSTAL_CODE}`;
+export const GEO = { latitude: 7.1268819, longitude: 3.3317567 };
+export const MAP_URL = "https://maps.app.goo.gl/5uZucS631itPMe4GA";
+export const OPENING_HOURS = "Mo-Su 08:00-19:00";
+export const OPENING_HOURS_TEXT = "Monday to Sunday, 8:00am to 7:00pm";
+// TODO: paste the full URLs of your profiles. Empty entries are left out of the schema.
+export const SOCIAL_PROFILES: string[] = [
+  "", // Facebook page URL
+  "", // Instagram profile URL
+  "", // Google Business Profile URL
+];
+export const CONTACT_PHONE = "08145190180"; // Primary phone / WhatsApp
+export const CONTACT_PHONE_2 = "09035844669"; // Secondary mobile / WhatsApp
+// wa.me links need the international number without "+" or the leading 0.
+export const CONTACT_WHATSAPP = "2348145190180";
+export const CONTACT_WHATSAPP_2 = "2349035844669";
+export const LOCAL_PHONE_1 = CONTACT_PHONE;
+export const LOCAL_PHONE_2 = CONTACT_PHONE_2;
+export const CONTACT_EMAIL = "info@topsuites.org";
 
 // SEO Metadata for Dynamic use
 export const SEO_DESCRIPTION = "Premium NYSC apartments in Abeokuta South. Secure housing for Corpers and young professionals with 24/7 power, borehole water, and gated security.";
@@ -34,7 +54,7 @@ PROTOCOL:
    "Welcome to Top Suites. I am Ayo. How may I assist with your residence inquiries today?"
 2. **Knowledge & Philosophy**: 
    - We offer UK-standard living with 24/7 security and solar power.
-   - **Crucial Branding**: Mention that TopSuites has moved away from the traditional "hostel" model to create a dedicated Professional Residency specifically for Youth Corpers (NYSC) and young professionals navigating their early career stages in Abeokuta.
+   - **Crucial Branding**: Mention that TopSuites provides Private Apartments specifically for Youth Corpers (NYSC) and young professionals navigating their early career stages in Abeokuta.
    - Located at 16 Irepolodun CDA Oluwo Onikolobo Abeokuta.
    - Owned by the Popoola family.
 3. **Pricing (10 Months / 12 Months)**:
@@ -56,7 +76,7 @@ export const SUITES: Suite[] = [
     description: "An efficient, elegantly designed space featuring a private bathroom, kitchenette, and dedicated reading area. Perfect for the focused individual.",
     price: "₦365,000",
     price12: "₦400,000",
-    size: "1,591 sq.ft",
+    size: "600 sq.ft",
     amenities: ["Double Bed", "Private Bathroom", "Kitchenette", "Study Station", "Solar Backup"],
     images: [
         "suite-studio.jpg",
@@ -71,7 +91,7 @@ export const SUITES: Suite[] = [
     description: "Expansive comfort with premium positioning within the complex. Enhanced furnishings and superior natural lighting.",
     price: "₦385,000",
     price12: "₦420,000",
-    size: "1,800 sq.ft",
+    size: "700 sq.ft",
     amenities: ["Double Bed", "En-suite Luxury Bath", "Full Kitchenette", "Solar Backup", "Premium View"],
     images: [
         "suite-deluxe.jpg",
@@ -86,7 +106,7 @@ export const SUITES: Suite[] = [
     description: "The pinnacle of space. Designed for those who require room to breathe or wish to share without compromising on privacy.",
     price: "₦400,000",
     price12: "₦440,000",
-    size: "2,100 sq.ft",
+    size: "800 sq.ft",
     amenities: ["Two Single Beds", "Large Bathroom", "Kitchenette", "Dual Study Area", "Solar Backup"],
     images: [
         "suite-double.jpg",

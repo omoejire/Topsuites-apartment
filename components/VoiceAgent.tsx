@@ -17,7 +17,7 @@ const LISTEN_MAX_MS = 15000; // 8s max per mic tap (prevents â€œstuck listeningâ
 // IMPORTANT: greeting prompt stays generic; the *exact premium intro* should be enforced in Lambda SYSTEM prompt.
 const GREETING_PROMPT =
   //"Greet the visitor with your standard premium welcome for Top Suites, then ask how you may assist.";
-  "Introduce yourself briefly and welcome the visitor. Mention Top Suites is a professional residency (not a hostel), secured, solar-powered, UK-standard living in Abeokuta. End by asking how you may assist.";
+  "Introduce yourself briefly and welcome the visitor. Mention Top Suites offers private apartments for NYSC Youth Corpers: secured, solar-powered, UK-standard living in Abeokuta. End by asking how you may assist.";
 
 const QUICK_ACTIONS = [
   { label: "Pricing", prompt: "Please share the official pricing for Top Suites for 10 months." },
