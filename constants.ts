@@ -17,9 +17,9 @@ export const OPENING_HOURS = "Mo-Su 08:00-19:00";
 export const OPENING_HOURS_TEXT = "Monday to Sunday, 8:00am to 7:00pm";
 // TODO: paste the full URLs of your profiles. Empty entries are left out of the schema.
 export const SOCIAL_PROFILES: string[] = [
-  "", // Facebook page URL
-  "", // Instagram profile URL
-  "", // Google Business Profile URL
+  "https://www.facebook.com/TopsuitesApartments/",
+  "https://www.instagram.com/topsuites_ng/",
+  "https://www.google.com/maps?cid=10243725647953469313", // Google Business Profile (Topsuites Apartments)
 ];
 export const CONTACT_PHONE = "08145190180"; // Primary phone / WhatsApp
 export const CONTACT_PHONE_2 = "09035844669"; // Secondary mobile / WhatsApp
