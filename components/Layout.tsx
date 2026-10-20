@@ -185,6 +185,7 @@ const Layout: React.FC<LayoutProps> = ({ children, onNavigate, currentRoute }) =
                 <li><a {...linkProps(AppRoute.HOME)} className="cursor-pointer hover:text-gold-500 transition">Residency</a></li>
                 <li><a {...linkProps(AppRoute.APARTMENTS)} className="cursor-pointer hover:text-gold-500 transition">The Suites</a></li>
                 <li><a {...linkProps(AppRoute.PARTNERS)} className="cursor-pointer hover:text-gold-500 transition">Partnerships</a></li>
+                <li><a {...linkProps(AppRoute.NYSC_GUIDE)} className="cursor-pointer hover:text-gold-500 transition">Corper Housing Guide</a></li>
                 <li><a {...linkProps(AppRoute.BOOKING)} className="cursor-pointer hover:text-gold-500 transition">Applications</a></li>
               </ul>
             </div>

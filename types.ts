@@ -24,5 +24,6 @@ export enum AppRoute {
   BOOKING = '/booking',
   ABOUT = '/about',
   CONTACT = '/contact',
-  PARTNERS = '/partners'
+  PARTNERS = '/partners',
+  NYSC_GUIDE = '/nysc-accommodation-abeokuta'
 }

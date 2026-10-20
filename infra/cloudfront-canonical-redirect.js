@@ -12,7 +12,7 @@
 var CANONICAL_HOST = 'www.topsuites.org';
 
 // Keep in sync with AppRoute in types.ts and public/sitemap.xml.
-var ROUTES = ['/apartments', '/about', '/partners', '/contact', '/booking'];
+var ROUTES = ['/apartments', '/about', '/partners', '/contact', '/booking', '/nysc-accommodation-abeokuta'];
 
 function buildQuery(qs) {
   var parts = [];

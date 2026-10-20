@@ -40,6 +40,34 @@ export const HOME_FAQS: Faq[] = [
   },
 ];
 
+// NYSC accommodation guide page (/nysc-accommodation-abeokuta).
+export const GUIDE_FAQS: Faq[] = [
+  {
+    q: 'What are the best private accommodation options for NYSC corpers in Abeokuta?',
+    a: `Corpers in Abeokuta usually choose between accommodation provided by their PPA, a shared corpers' lodge, a self-contained room or flat rented from a private landlord, or a furnished apartment built for corpers. ${NAME} is one of the furnished options: private Studio, Deluxe and Deluxe Double suites in a gated compound with 24/7 security, hybrid solar power and borehole water, on 10-month tenancies that match the service year.`,
+  },
+  {
+    q: 'Does my PPA have to give me accommodation?',
+    a: 'NYSC expects employers of corps members to provide accommodation, but many PPAs cannot, and what is offered varies widely. Ask your PPA as soon as you receive your posting letter, and if nothing suitable is available, look for private accommodation close to your PPA.',
+  },
+  {
+    q: 'Which areas of Abeokuta are good for corpers to live in?',
+    a: `The best area is usually the one closest to your PPA, since daily transport costs add up. ${NAME} is in Oluwo Onikolobo, Abeokuta South, a residential area close to many of the main PPAs in Abeokuta South. Send us your PPA on WhatsApp on ${CONTACT_PHONE} and we will advise on the best route.`,
+  },
+  {
+    q: 'What should I check before paying rent in Abeokuta?',
+    a: 'View the place in person before paying anything, and get a written agreement and a receipt for every payment. Check the security (gate, fence and who controls access), the power backup, the water source, whether it is furnished, the full upfront cost including any deposit or agent fees, and whether the tenancy length matches your service year.',
+  },
+  {
+    q: 'How much is a private apartment for corpers at TopSuites?',
+    a: `A ${studio.name} costs ${studio.price} for 10 months or ${studio.price12} for 12 months, a ${deluxe.name} costs ${deluxe.price} for 10 months or ${deluxe.price12} for 12 months, and a ${double.name} costs ${double.price} for 10 months or ${double.price12} for 12 months. A refundable security deposit of ${SECURITY_DEPOSIT} is also required.`,
+  },
+  {
+    q: 'Can I arrange accommodation in Abeokuta before I leave orientation camp?',
+    a: `Yes. You can book a viewing at https://www.topsuites.org/booking, or contact ${NAME} on WhatsApp (${CONTACT_PHONE} or ${CONTACT_PHONE_2}) or by email (${CONTACT_EMAIL}) while you are still at camp in Sagamu, so you have somewhere to move into once you are posted.`,
+  },
+];
+
 // Existing About page FAQ (text unchanged).
 export const ABOUT_FAQS: Faq[] = [
   {

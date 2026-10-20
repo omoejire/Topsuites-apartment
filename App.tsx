@@ -6,6 +6,7 @@ import Booking from './pages/Booking';
 import Contact from './pages/Contact';
 import About from './pages/About';
 import Partners from './pages/Partners';
+import NyscGuide from './pages/NyscGuide';
 import VoiceAgent from './components/VoiceAgent';
 import AyoPrompt from './components/AyoPrompt';
 import { AppRoute } from './types';
@@ -102,6 +103,8 @@ const App: React.FC<AppProps> = ({ initialRoute }) => {
         return <About onNavigate={handleNavigate} />;
       case AppRoute.PARTNERS:
         return <Partners />;
+      case AppRoute.NYSC_GUIDE:
+        return <NyscGuide onNavigate={handleNavigate} />;
       default:
         return <Home onNavigate={handleNavigate} />;
     }

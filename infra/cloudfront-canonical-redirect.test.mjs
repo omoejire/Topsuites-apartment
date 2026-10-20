@@ -17,7 +17,7 @@ const event = (uri, host = 'www.topsuites.org', querystring = {}) => ({
 const location = (res) => res.headers.location.value;
 
 test('internally rewrites each known route to its index.html', () => {
-  for (const route of ['/apartments', '/about', '/partners', '/contact', '/booking']) {
+  for (const route of ['/apartments', '/about', '/partners', '/contact', '/booking', '/nysc-accommodation-abeokuta']) {
     const res = handler(event(route));
     assert.equal(res.statusCode, undefined, route);
     assert.equal(res.uri, `${route}/index.html`, route);
@@ -27,7 +27,7 @@ test('internally rewrites each known route to its index.html', () => {
 test('every non-home sitemap URL is rewritten', () => {
   const sitemap = readFileSync(new URL('../public/sitemap.xml', here), 'utf8');
   const paths = [...sitemap.matchAll(/<loc>https:\/\/www\.topsuites\.org(\/[^<]*)<\/loc>/g)].map((m) => m[1]);
-  assert.equal(paths.length, 6);
+  assert.equal(paths.length, 7);
   for (const path of paths.filter((p) => p !== '/')) {
     assert.equal(handler(event(path)).uri, `${path}/index.html`, path);
   }

@@ -4,7 +4,7 @@
 // No reviews or ratings: none exist on the site.
 import { AppRoute } from './types';
 import { ROUTE_META, SITE_ORIGIN, canonicalUrl } from './routeMeta';
-import { HOME_FAQS, ABOUT_FAQS, type Faq } from './faqs';
+import { HOME_FAQS, ABOUT_FAQS, GUIDE_FAQS, type Faq } from './faqs';
 import {
   COMPANY_NAME, COMPANY_ADDRESS, STREET_ADDRESS, ADDRESS_LOCALITY, ADDRESS_REGION, POSTAL_CODE,
   GEO, MAP_URL, OPENING_HOURS, OPENING_HOURS_TEXT, SOCIAL_PROFILES, CONTACT_EMAIL,
@@ -36,6 +36,7 @@ const BREADCRUMB_LABELS: Record<AppRoute, string> = {
   [AppRoute.PARTNERS]: 'Partnerships',
   [AppRoute.CONTACT]: 'Contact',
   [AppRoute.BOOKING]: 'Book a Viewing',
+  [AppRoute.NYSC_GUIDE]: 'NYSC Accommodation Guide',
 };
 
 const feature = (name: string): Node => ({ '@type': 'LocationFeatureSpecification', name, value: true });
@@ -160,6 +161,7 @@ export const buildStructuredData = (route: AppRoute): Node => {
   if (route !== AppRoute.HOME) graph.push(breadcrumb(route));
   if (route === AppRoute.HOME) graph.push(faqPage(route, HOME_FAQS));
   if (route === AppRoute.ABOUT) graph.push(faqPage(route, ABOUT_FAQS));
+  if (route === AppRoute.NYSC_GUIDE) graph.push(faqPage(route, GUIDE_FAQS));
   if (route === AppRoute.APARTMENTS) graph.push(...suiteNodes());
   return { '@context': 'https://schema.org', '@graph': graph };
 };

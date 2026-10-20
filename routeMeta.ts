@@ -47,6 +47,10 @@ export const ROUTE_META: Record<AppRoute, RouteMeta> = {
     'Book a Viewing | TopSuites Apartments Abeokuta',
     'Book a tour of TopSuites in Oluwo Onikolobo, Abeokuta. Choose a Studio, Deluxe or Deluxe Double suite and send your details to the TopSuites management desk.'
   ),
+  [AppRoute.NYSC_GUIDE]: page(
+    "NYSC Accommodation in Abeokuta: A Corper's Housing Guide | TopSuites",
+    'Where to stay as an NYSC corper in Abeokuta: housing options, areas, what to check before paying rent, and private furnished apartments at TopSuites.'
+  ),
 };
 
 export const canonicalUrl = (route: AppRoute): string =>
