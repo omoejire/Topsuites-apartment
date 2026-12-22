@@ -8,7 +8,7 @@ import { HOME_FAQS, ABOUT_FAQS, GUIDE_FAQS, type Faq } from './faqs';
 import {
   COMPANY_NAME, COMPANY_ADDRESS, STREET_ADDRESS, ADDRESS_LOCALITY, ADDRESS_REGION, POSTAL_CODE,
   GEO, MAP_URL, OPENING_HOURS, OPENING_HOURS_TEXT, SOCIAL_PROFILES, CONTACT_EMAIL,
-  CONTACT_PHONE, CONTACT_PHONE_2, CONTACT_WHATSAPP, SUITES, SECURITY_DEPOSIT,
+  CONTACT_PHONE, CONTACT_PHONE_2, CONTACT_WHATSAPP, CONTACT_WHATSAPP_2, SUITES, SECURITY_DEPOSIT,
 } from './constants';
 
 type Node = Record<string, unknown>;
@@ -37,6 +37,16 @@ const BREADCRUMB_LABELS: Record<AppRoute, string> = {
   [AppRoute.CONTACT]: 'Contact',
   [AppRoute.BOOKING]: 'Book a Viewing',
   [AppRoute.NYSC_GUIDE]: 'NYSC Accommodation Guide',
+};
+
+// The guide's visible H1 and publish date (first published in commit acb20cf). Update GUIDE_MODIFIED when the guide's content changes.
+const GUIDE_HEADLINE = 'NYSC Accommodation in Abeokuta: Where to Stay as a Corper';
+const GUIDE_PUBLISHED = '2026-10-21';
+const GUIDE_MODIFIED = '2026-10-21';
+
+const PAGE_TYPES: Partial<Record<AppRoute, string>> = {
+  [AppRoute.CONTACT]: 'ContactPage',
+  [AppRoute.ABOUT]: 'AboutPage',
 };
 
 const feature = (name: string): Node => ({ '@type': 'LocationFeatureSpecification', name, value: true });
@@ -68,6 +78,18 @@ const business = (): Node => {
     openingHours: OPENING_HOURS,
     hasMap: MAP_URL,
     priceRange: PRICE_RANGE,
+    areaServed: [
+      { '@type': 'City', name: 'Abeokuta' },
+      { '@type': 'State', name: 'Ogun State' },
+    ],
+    contactPoint: [CONTACT_WHATSAPP, CONTACT_WHATSAPP_2].map((phone) => ({
+      '@type': 'ContactPoint',
+      telephone: `+${phone}`,
+      email: CONTACT_EMAIL,
+      contactType: 'reservations',
+      areaServed: 'NG',
+      availableLanguage: 'English',
+    })),
     amenityFeature: AMENITIES.map(feature),
     ...(sameAs.length ? { sameAs } : {}),
   };
@@ -85,7 +107,7 @@ const website = (): Node => ({
 const webPage = (route: AppRoute): Node => {
   const url = canonicalUrl(route);
   return {
-    '@type': route === AppRoute.CONTACT ? 'ContactPage' : 'WebPage',
+    '@type': PAGE_TYPES[route] ?? 'WebPage',
     '@id': `${url}#webpage`,
     url,
     name: ROUTE_META[route].title,
@@ -93,7 +115,26 @@ const webPage = (route: AppRoute): Node => {
     inLanguage: 'en',
     isPartOf: { '@id': WEBSITE_ID },
     about: { '@id': BUSINESS_ID },
+    primaryImageOfPage: { '@type': 'ImageObject', url: abs('hero-1.jpg'), width: 1600, height: 1018 },
     ...(route === AppRoute.HOME ? {} : { breadcrumb: { '@id': `${url}#breadcrumb` } }),
+  };
+};
+
+const guideArticle = (): Node => {
+  const url = canonicalUrl(AppRoute.NYSC_GUIDE);
+  return {
+    '@type': 'Article',
+    '@id': `${url}#article`,
+    headline: GUIDE_HEADLINE,
+    description: ROUTE_META[AppRoute.NYSC_GUIDE].description,
+    image: abs('hero-1.jpg'),
+    datePublished: GUIDE_PUBLISHED,
+    dateModified: GUIDE_MODIFIED,
+    inLanguage: 'en',
+    author: { '@id': BUSINESS_ID },
+    publisher: { '@id': BUSINESS_ID },
+    mainEntityOfPage: { '@id': `${url}#webpage` },
+    keywords: 'NYSC accommodation Abeokuta, corper lodge Abeokuta, renting in Abeokuta',
   };
 };
 
@@ -161,7 +202,7 @@ export const buildStructuredData = (route: AppRoute): Node => {
   if (route !== AppRoute.HOME) graph.push(breadcrumb(route));
   if (route === AppRoute.HOME) graph.push(faqPage(route, HOME_FAQS));
   if (route === AppRoute.ABOUT) graph.push(faqPage(route, ABOUT_FAQS));
-  if (route === AppRoute.NYSC_GUIDE) graph.push(faqPage(route, GUIDE_FAQS));
+  if (route === AppRoute.NYSC_GUIDE) graph.push(guideArticle(), faqPage(route, GUIDE_FAQS));
   if (route === AppRoute.APARTMENTS) graph.push(...suiteNodes());
   return { '@context': 'https://schema.org', '@graph': graph };
 };

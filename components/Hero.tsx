@@ -47,22 +47,22 @@ const Hero: React.FC<HeroProps> = ({ onCtaClick }) => {
 
             {/* Content */}
             <div className="relative z-20 h-full container mx-auto px-6 flex flex-col justify-center">
-                <div className="animate-fade-in-up max-w-3xl">
+                <div className="animate-fade-in-up max-w-4xl">
                     
                     <div className="flex items-center gap-4 mb-4">
                         <div className="h-0.5 w-12 bg-gold-500"></div>
-                        <h2 className="text-gold-500 font-bold tracking-[0.25em] uppercase text-sm shadow-black drop-shadow-md">
-                            Premium Youth Accommodation
+                        <h2 className="text-gold-400 font-bold tracking-[0.2em] uppercase text-xs sm:text-sm bg-navy-900/70 backdrop-blur-sm px-3 py-1.5">
+                            NYSC Corper Accommodation · Abeokuta
                         </h2>
                     </div>
-                    
-                    <h1 className="text-4xl sm:text-5xl md:text-7xl font-serif font-medium text-white mb-6 sm:mb-8 leading-[1.1] drop-shadow-lg">
-                        Live Inspired.<br/>
-                        <span className="text-slate-100">Live Secure.</span>
+
+                    <h1 className="text-4xl sm:text-5xl md:text-6xl font-serif font-medium text-white mb-6 sm:mb-8 leading-[1.1] drop-shadow-lg">
+                        Home for NYSC Corpers<br/>
+                        <span className="text-slate-100">Serving in Abeokuta.</span>
                     </h1>
-                    
+
                     <p className="text-white text-base sm:text-lg md:text-xl mb-8 sm:mb-12 max-w-xl font-light leading-relaxed border-l-2 border-gold-500 pl-4 sm:pl-6 drop-shadow-md">
-                        Experience UK-standard living in the heart of Abeokuta. Purpose-built for young professionals and students who demand excellence.
+                        Posted to Ogun State for your service year? TopSuites offers secure, furnished suites in Oluwo Onikolobo, Abeokuta South, with solar backup, borehole water and 24/7 gated security. Built for corps members and young professionals.
                     </p>
                     
                     <div className="flex flex-col sm:flex-row gap-6">
@@ -80,6 +80,13 @@ const Hero: React.FC<HeroProps> = ({ onCtaClick }) => {
                             Book a Viewing
                         </button>
                     </div>
+
+                    <button
+                        onClick={() => onCtaClick(AppRoute.NYSC_GUIDE)}
+                        className="mt-6 text-white/90 text-sm underline underline-offset-4 decoration-gold-500 hover:text-gold-400 transition drop-shadow-md"
+                    >
+                        New corper? Read our Abeokuta accommodation guide →
+                    </button>
                 </div>
             </div>
         </div>

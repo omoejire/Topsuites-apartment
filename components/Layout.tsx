@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, Phone, Mail, MapPin, Instagram, Facebook } from 'lucide-react';
+import { Menu, X, Phone, Mail, MapPin, Instagram, Facebook, GraduationCap } from 'lucide-react';
 import { AppRoute } from '../types';
 import { COMPANY_NAME, COMPANY_ADDRESS, CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_2 } from '../constants';
 
@@ -57,6 +57,11 @@ const Layout: React.FC<LayoutProps> = ({ children, onNavigate, currentRoute }) =
             <span className="hidden md:flex items-center gap-2 hover:text-gold-500 transition cursor-pointer">
               <Mail className="w-3 h-3" /> {CONTACT_EMAIL}
             </span>
+            <a {...linkProps(AppRoute.NYSC_GUIDE)} className="flex items-center gap-2 text-gold-400 font-bold hover:text-white transition cursor-pointer">
+              <GraduationCap className="w-3.5 h-3.5" />
+              <span className="md:hidden">Corper Guide</span>
+              <span className="hidden md:inline">NYSC Corper Housing Guide</span>
+            </a>
           </div>
           <div className="flex items-center gap-6">
              <span className="hidden md:flex items-center gap-2">

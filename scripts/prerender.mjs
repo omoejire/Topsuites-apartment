@@ -20,7 +20,7 @@ if (!template.includes(ROOT_DIV)) {
 }
 
 for (const route of ROUTES) {
-  const head = route === HOME ? template : applyRouteMetaToHtml(template, route);
+  const head = applyRouteMetaToHtml(template, route);
   // Per-route JSON-LD replaces any static block from index.html ("<" escaped so it can't close the script).
   const jsonLd = JSON.stringify(buildStructuredData(route)).replace(/</g, '\\u003c');
   const html = head

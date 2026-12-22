@@ -27,6 +27,9 @@ const Home: React.FC<HomeProps> = ({ onNavigate }) => {
                    </h2>
                    <div className="space-y-6 text-navy-900/70 text-base sm:text-lg font-light leading-relaxed max-w-md">
                        <p>
+                         Just been posted to Abeokuta for NYSC? Your service year should start with a safe, quiet place to live, not a search through run-down lodges. TopSuites gives corps members a private suite in a secure, gated compound in Abeokuta South.
+                       </p>
+                       <p>
                          Top Suites bridges the gap between standard accommodation and high-quality living. We are an inspirational sanctuary for young adults—safe, proactive, and excellence-driven.
                        </p>
                        <p>

@@ -12,44 +12,48 @@ export interface RouteMeta {
   description: string;
   ogTitle: string;
   ogDescription: string;
+  ogType: 'website' | 'article';
 }
 
-const page = (title: string, description: string): RouteMeta => ({
+const page = (title: string, description: string, ogType: RouteMeta['ogType'] = 'website'): RouteMeta => ({
   title,
   description,
   ogTitle: title,
   ogDescription: description,
+  ogType,
 });
 
 export const ROUTE_META: Record<AppRoute, RouteMeta> = {
-  // Must match the tags hard-coded in index.html.
+  // Titles: 60 characters or fewer, main keyword first. Descriptions: 160 or fewer (Bing's limit).
+  // The build writes the home page's tags into index.html too, so this file is the only place to edit them.
   [AppRoute.HOME]: page(
-    'TopSuites | Private Apartments for NYSC Youth Corpers Abeokuta',
-    'TopSuites provides private, secure, high-standard residential apartments for NYSC corps members and young professionals.'
+    'NYSC Corper Accommodation in Abeokuta | TopSuites Apartments',
+    'Private, furnished apartments for NYSC corpers in Abeokuta, with gated 24/7 security, solar backup and borehole water in Oluwo Onikolobo. 10-month tenancies.'
   ),
   [AppRoute.APARTMENTS]: page(
-    'Suites & Prices | Studio, Deluxe & Deluxe Double | TopSuites Abeokuta',
+    'Corper Apartments & Prices in Abeokuta | TopSuites',
     'Studio, Deluxe & Deluxe Double suites in Oluwo Onikolobo, Abeokuta. 10-month tenancies from ₦365,000, with kitchenette, bathroom and solar backup.'
   ),
   [AppRoute.ABOUT]: page(
-    'About TopSuites | Professional Residency for NYSC Corpers in Abeokuta',
+    'About TopSuites | Corper Housing in Abeokuta South',
     'TopSuites offers private apartments for NYSC Youth Corpers and young professionals in Abeokuta, with gated 24/7 security and solar power.'
   ),
   [AppRoute.PARTNERS]: page(
-    'Partnerships | NYSC Liaison & Corporate Housing | TopSuites Abeokuta',
+    'NYSC & Corporate Housing Partners | TopSuites Abeokuta',
     'TopSuites partners with University NYSC coordinators and Abeokuta businesses, offering secure corporate housing for junior professionals.'
   ),
   [AppRoute.CONTACT]: page(
-    'Contact TopSuites | 16 Irepolodun CDA, Oluwo, Onikolobo, Abeokuta',
+    'Contact TopSuites | Corper Apartments in Oluwo, Abeokuta',
     'Contact TopSuites Apartments Abeokuta by WhatsApp, phone or email. Find us at 16 Irepolodun CDA, Oluwo, Onikolobo, Abeokuta, Ogun State 110104.'
   ),
   [AppRoute.BOOKING]: page(
-    'Book a Viewing | TopSuites Apartments Abeokuta',
+    'Book a Viewing | Corper Apartments Abeokuta | TopSuites',
     'Book a tour of TopSuites in Oluwo Onikolobo, Abeokuta. Choose a Studio, Deluxe or Deluxe Double suite and send your details to the TopSuites management desk.'
   ),
   [AppRoute.NYSC_GUIDE]: page(
-    "NYSC Accommodation in Abeokuta: A Corper's Housing Guide | TopSuites",
-    'Where to stay as an NYSC corper in Abeokuta: housing options, areas, what to check before paying rent, and private furnished apartments at TopSuites.'
+    'NYSC Accommodation in Abeokuta: Corper Housing Guide',
+    'Where to stay as an NYSC corper in Abeokuta: housing options, areas, what to check before paying rent, and private furnished apartments at TopSuites.',
+    'article'
   ),
 };
 
@@ -76,6 +80,7 @@ export const applyRouteMetaToDocument = (route: AppRoute): void => {
   set('meta[name="description"]', 'content', meta.description);
   set('link[rel="canonical"]', 'href', url);
   set('meta[property="og:url"]', 'content', url);
+  set('meta[property="og:type"]', 'content', meta.ogType);
   set('meta[property="og:title"]', 'content', meta.ogTitle);
   set('meta[property="og:description"]', 'content', meta.ogDescription);
   set('meta[name="twitter:title"]', 'content', meta.ogTitle);
@@ -95,6 +100,7 @@ export const applyRouteMetaToHtml = (html: string, route: AppRoute): string => {
     [/(<meta name="description" content=")[^"]*(")/, meta.description],
     [/(<link rel="canonical" href=")[^"]*(")/, url],
     [/(<meta property="og:url" content=")[^"]*(")/, url],
+    [/(<meta property="og:type" content=")[^"]*(")/, meta.ogType],
     [/(<meta property="og:title" content=")[^"]*(")/, meta.ogTitle],
     [/(<meta property="og:description" content=")[^"]*(")/, meta.ogDescription],
     [/(<meta name="twitter:title" content=")[^"]*(")/, meta.ogTitle],
